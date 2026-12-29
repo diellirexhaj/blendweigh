@@ -144,7 +144,8 @@ pub fn show(desk: &mut Desk, ui: &mut Ui, r: Rect, ready: &Ready) {
     }
 
     let a = ui.interact(r, ui.scope_id().with("map"), Sense::click());
-    named(&a, "Map of the file. The list below shows the same");
+    // For screen readers a picture: what it does needs a place to click on, and the list can do the same.
+    a.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Image, true, "Map of the file. The list below shows the same"));
     let mouse = a.hover_pos();
     let p = ui.painter().with_clip_rect(r);
     p.rect_filled(r, 0.0, G0);
