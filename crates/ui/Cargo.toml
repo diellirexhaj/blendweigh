@@ -1,0 +1,19 @@
+[package]
+name = "blendweigh-ui"
+description = "The window: treemap, list, details, comparison and folders"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+blendweigh-engine = { path = "../engine" }
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+# For a look at packed pictures
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "tga", "webp"] }
+rfd = "0.18.0"
+
+[lints]
+workspace = true

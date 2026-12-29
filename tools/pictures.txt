@@ -1,0 +1,17 @@
+# The pictures in docs, except the folder: blendweigh --script tools/pictures.txt
+do example
+wait
+press Mesh Island 3
+wait
+shot docs/map.png
+press Mesh Island 3
+double 420 330
+wait
+shot docs/item.png
+key Escape
+key Escape
+press Not needed by a scene
+press View: Compare
+wait
+press -880 kB
+shot docs/compare.png
