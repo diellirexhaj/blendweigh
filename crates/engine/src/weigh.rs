@@ -656,7 +656,7 @@ impl<'a> Second<'a> {
             "VF" if !packed => link(path().filter(|p| p != "<builtin>"), Linked::File),
             "VO" | "CF" if !packed => link(path(), if int("is_sequence").unwrap_or(0) != 0 { Linked::Sequence } else { Linked::File }),
             "MC" => link(path(), if int("source") == Some(1) { Linked::Sequence } else { Linked::File }),
-            "TX" => link(dna.pointer(s, root, "filepath|name").map(&text), Linked::File),
+            "TX" => link(dna.pointer(s, root, "filepath|name").map(text), Linked::File),
             "SC" => {
                 // A strip in the video editor has one folder, and one name for each picture.
                 for (s, e) in
