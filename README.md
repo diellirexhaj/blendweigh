@@ -29,7 +29,9 @@ Click a tile to see its details, double-click to go into it, press Escape to go 
 
 ## Get it
 
-There is no download yet. Build it with [Rust](https://rustup.rs) 1.95 or newer:
+**Windows:** download [blendweigh-windows-x64.zip](https://github.com/diellirexhaj/blendweigh/releases/latest/download/blendweigh-windows-x64.zip), unpack it and start `blendweigh.exe`. Nothing gets installed. `bweigh.exe` for the terminal is in it too. The files are not signed, so Windows may show "Windows protected your PC". Choose *More info*, then *Run anyway*.
+
+**Or build it** with [Rust](https://rustup.rs) 1.95 or newer:
 
 ```
 git clone https://github.com/diellirexhaj/blendweigh
@@ -39,7 +41,7 @@ cargo run --release
 
 Then press *Try the example*, or drop a `.blend` file or a folder on the window. It needs a graphics card with OpenGL.
 
-It reads files from Blender 2.5 to 5.2, not compressed or compressed with gzip or Zstandard, from 32-bit and 64-bit systems. See [below](#how-well-it-works) which of them were really tried.
+It is made to read files from Blender 2.5 to 5.2, not compressed or compressed with gzip or Zstandard, from 32-bit and 64-bit systems. **Only files from Blender 5.2 were really tried**, see [below](#how-well-it-works).
 
 ## Without the window
 
@@ -138,6 +140,12 @@ The other limits are `max_inside`, `max_item`, `max_packed` and `max_image`. A m
 - **Damaged files:** thousands of cut and broken files are read in every test run. The program has to answer with an error or with what is left, and never crash. Memory and unpacked size have limits, so a small file cannot fill your computer.
 - **Speed:** a file of 1.07 GB with 40,000 items takes 0.9 seconds and 65 MB of memory. The same file compressed to 408 MB takes 1.3 seconds and 90 MB (Ryzen 5 5500, 6 cores, file already in the memory of Windows).
 
+### Not tested yet
+
+- **Files that an older Blender really wrote.** If one goes wrong, please open an issue and say which version it is from.
+- **Linux and macOS by hand.** The automatic tests run there, on Linux with the window on a virtual screen, but nobody has used the program there.
+- **Choosing a file in the *Open files* window by hand.** The window opens. Files that are dropped on the program or named on the command line are tested.
+
 ## What it cannot do
 
 - **Make the file smaller.** It only reads. You do the steps in Blender, where you can see what happens.
@@ -145,7 +153,6 @@ The other limits are `max_inside`, `max_item`, `max_packed` and `max_image`. A m
 - **Look into linked libraries.** It says whether they are there. Open them on their own.
 - **Check caches of geometry nodes on disk.** Other caches are looked for.
 - **Look for files on a network path** (`\\server\...`). They are listed, but not searched for, because a server that does not answer would stop everything.
-- Only Windows 11 has been tried by hand.
 
 ## Other tools
 
